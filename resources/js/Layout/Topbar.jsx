@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "@inertiajs/react";
 import SearchModal from "@/Layout/SearchModal";
 
-export default function Topbar() {
+export default function Topbar({ onMenuClick }) {
     const [datetime, setDatetime] = useState(new Date());
     const [searchOpen, setSearchOpen] = useState(false);
 
@@ -41,6 +41,18 @@ export default function Topbar() {
     return (
         <>
             <header className="replika-topbar">
+                {/* Hamburger — mobile only */}
+                <button
+                    className="replika-topbar__hamburger"
+                    onClick={onMenuClick}
+                    aria-label="Buka menu"
+                    type="button"
+                >
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+                    </svg>
+                </button>
+
                 {/* Brand */}
                 <div className="replika-topbar__brand">
                     <span className="replika-topbar__brand-icon">
@@ -65,7 +77,7 @@ export default function Topbar() {
                     <Link href="/panduan" className="replika-topbar__nav-link">Panduan</Link>
                 </nav>
 
-                {/* Search bar — klik atau Ctrl+K buka modal */}
+                {/* Search pill bar — desktop only */}
                 <button
                     className="replika-topbar__search"
                     onClick={() => setSearchOpen(true)}
@@ -80,12 +92,24 @@ export default function Topbar() {
                     <span className="replika-topbar__search-shortcut">Ctrl + K</span>
                 </button>
 
-                {/* Meta: datetime + notification */}
+                {/* Meta: datetime + search icon (mobile) + notification */}
                 <div className="replika-topbar__meta">
                     <div className="replika-topbar__datetime">
                         <span className="replika-topbar__date">{formatDate(datetime)}</span>
                         <span className="replika-topbar__time">{formatTime(datetime)}</span>
                     </div>
+                    {/* Search icon — mobile only via CSS */}
+                    <button
+                        className="replika-topbar__search-btn"
+                        onClick={() => setSearchOpen(true)}
+                        aria-label="Buka pencarian"
+                        type="button"
+                    >
+                        <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                            <circle cx="6.5" cy="6.5" r="5" stroke="#4d5e80" strokeWidth="1.5" />
+                            <path d="M10.5 10.5L14 14" stroke="#4d5e80" strokeWidth="1.5" strokeLinecap="round" />
+                        </svg>
+                    </button>
                     <button className="replika-topbar__notif" aria-label="Notifikasi">
                         <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
                             <path

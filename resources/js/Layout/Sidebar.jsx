@@ -20,7 +20,7 @@ const NAV_ITEMS = [
     { key: "data-master", label: "Data Master", icon: Settings,      href: "/admin/data-master" },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ drawerOpen = false }) {
     const { url } = usePage();
     const [collapsed, setCollapsed] = useState(false);
 
@@ -28,7 +28,11 @@ export default function Sidebar() {
         url === href || (href !== "/dashboard" && url.startsWith(href));
 
     return (
-        <aside className={`replika-sidebar${collapsed ? " replika-sidebar--collapsed" : ""}`}>
+        <aside className={[
+            "replika-sidebar",
+            collapsed ? "replika-sidebar--collapsed" : "",
+            drawerOpen ? "replika-sidebar--open" : "",
+        ].filter(Boolean).join(" ")}>
             {/* Tombol collapse */}
             <div className="replika-sidebar__collapse-btn">
                 <button
@@ -96,6 +100,13 @@ export default function Sidebar() {
                     })}
                 </div>
             </nav>
+
+            {/* Nav link publik — hanya tampil di mobile drawer */}
+            <div className="replika-sidebar__mobile-nav">
+                <Link href="/">Beranda</Link>
+                <Link href="/tentang">Tentang</Link>
+                <Link href="/panduan">Panduan</Link>
+            </div>
         </aside>
     );
 }

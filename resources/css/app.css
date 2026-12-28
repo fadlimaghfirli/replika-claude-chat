@@ -112,6 +112,11 @@ body {
     padding: 0 40px;
 }
 
+/* Hamburger tersembunyi secara default (desktop) */
+.replika-topbar__hamburger {
+    display: none;
+}
+
 .replika-topbar__brand {
     display: flex;
     align-items: center;
@@ -147,10 +152,11 @@ body {
     color: var(--color-accent-5);
 }
 
+/* Search pill bar — desktop */
 .replika-topbar__search {
     flex: 1;
     max-width: 430px;
-    margin: 0 auto;
+    margin: 0 32px 0 200px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -159,7 +165,6 @@ body {
     padding: 9px 20px;
     border: 1px solid var(--color-surface);
     cursor: pointer;
-    /* reset button styles */
     font-family: "Nunito", sans-serif;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
@@ -168,6 +173,11 @@ body {
 .replika-topbar__search:hover {
     border-color: var(--color-accent-alt);
     box-shadow: var(--shadow-1);
+}
+
+/* Search icon button — hanya tampil di mobile */
+.replika-topbar__search-btn {
+    display: none;
 }
 
 .replika-topbar__search-placeholder {
@@ -263,7 +273,7 @@ body {
     display: flex;
     align-items: center;
     gap: 28px;
-    margin-left: 40px;
+    margin-left: auto;
     flex-shrink: 0;
 }
 
@@ -706,4 +716,369 @@ body {
     font-size: 14px;
     font-weight: 600;
     color: var(--color-accent);
+}
+
+/* =============================================
+   MOBILE DRAWER OVERLAY
+   ============================================= */
+.replika-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+}
+
+.replika-sidebar-overlay--open {
+    display: block;
+}
+
+/* =============================================
+   RESPONSIVE — ≤ 768px
+   ============================================= */
+@media (max-width: 768px) {
+
+    /* Topbar ringkas */
+    :root {
+        --topbar-height: 56px;
+    }
+
+    .replika-topbar {
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    /* Sembunyikan nav link dan datetime di mobile */
+    .replika-topbar__nav,
+    .replika-topbar__datetime {
+        display: none;
+    }
+
+    /* Search bar compact — icon only, expand on click */
+    .replika-topbar__search {
+        max-width: 40px;
+        padding: 8px 10px;
+        overflow: hidden;
+        flex: 0;
+        border-radius: var(--radius-pill);
+    }
+
+    .replika-topbar__search-placeholder,
+    .replika-topbar__search-shortcut {
+        display: none;
+    }
+
+    /* Brand lebih kecil */
+    .replika-topbar__brand-name {
+        font-size: 16px;
+    }
+
+    /* Tombol hamburger */
+    .replika-topbar__hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        color: var(--color-accent-4);
+        border-radius: var(--radius-sm);
+        order: -1; /* taruh di paling kiri */
+        transition: background 0.15s;
+    }
+
+    .replika-topbar__hamburger:hover {
+        background: var(--color-surface);
+    }
+
+    /* Body jadi column */
+    .replika-body {
+        flex-direction: column;
+        padding: 12px;
+        padding-top: calc(var(--topbar-height) + 12px);
+        gap: 12px;
+    }
+
+    /* Sidebar jadi drawer dari kiri — full tinggi layar */
+    .replika-sidebar {
+        position: fixed;
+        top: 0;        /* dari atas layar penuh */
+        left: 0;
+        bottom: 0;
+        z-index: 95;
+        width: 280px !important;
+        padding: calc(var(--topbar-height) + 20px) 16px 32px;
+        background: var(--color-bg-3);
+        border-right: 1px solid var(--color-surface-alt);
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        overflow-y: auto;
+        gap: 24px;
+    }
+
+    .replika-sidebar--open {
+        transform: translateX(0);
+    }
+
+    /* Tombol collapse tersembunyi di mobile */
+    .replika-sidebar__collapse-btn {
+        display: none;
+    }
+
+    /* Sembunyikan pill bar search, tampilkan icon button */
+    .replika-topbar__search {
+        display: none;
+    }
+
+    .replika-topbar__search-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 auto;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--color-surface);
+        background: var(--color-bg);
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+    .replika-topbar__search-btn:hover {
+        background: var(--color-surface);
+    }
+
+
+    /* Reset order/margin yang tidak diperlukan lagi */
+    .replika-topbar__meta {
+        margin-left: auto;
+        gap: 10px;
+    }
+
+    .replika-topbar__datetime {
+        display: none;
+    }
+
+    /* Nav link di mobile pindah ke dalam drawer sidebar */
+    .replika-topbar__nav {
+        display: none;
+    }
+
+    /* Tambah nav link di dalam sidebar mobile */
+    .replika-sidebar__mobile-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border-top: 1px solid var(--color-surface-alt);
+        padding-top: 16px;
+        margin-top: 8px;
+    }
+
+    .replika-sidebar__mobile-nav a {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-accent-3);
+        text-decoration: none;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        transition: background 0.15s, color 0.15s;
+    }
+
+    .replika-sidebar__mobile-nav a:hover {
+        background: var(--color-surface);
+        color: var(--color-accent-5);
+    }
+
+    /* Main content full width */
+    .replika-main {
+        width: 100%;
+        min-height: 60vh;
+    }
+
+    /* KPI: 1 kolom di mobile */
+    .replika-kpi-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Dashboard content padding lebih kecil */
+    .replika-dashboard-content {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .replika-page-header {
+        padding: 16px 16px 0;
+    }
+}
+
+@media (min-width: 769px) {
+    .replika-sidebar__mobile-nav {
+        display: none;
+    }
+}
+
+/* =============================================
+   RESPONSIVE — Tablet: 769px – 1024px
+   ============================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    /* Topbar — kurangi padding, sembunyikan datetime */
+    .replika-topbar {
+        padding: 0 24px;
+        gap: 12px;
+    }
+
+    .replika-topbar__datetime {
+        display: none;
+    }
+
+    .replika-topbar__nav {
+        margin-left: 24px;
+        gap: 20px;
+    }
+
+    .replika-topbar__search {
+        margin: 0 16px 0 auto;
+        max-width: 280px;
+    }
+
+    /* Tampilkan hamburger di tablet */
+    .replika-topbar__hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        color: var(--color-accent-4);
+        border-radius: var(--radius-sm);
+        order: -1;
+        transition: background 0.15s;
+        flex-shrink: 0;
+    }
+
+    .replika-topbar__hamburger:hover {
+        background: var(--color-surface);
+    }
+
+    /* Body — hilangkan sidebar dari flow normal */
+    .replika-body {
+        padding: 16px;
+        padding-top: calc(var(--topbar-height) + 16px);
+        gap: 16px;
+    }
+
+    /* Sidebar jadi drawer dari kiri, persis seperti mobile */
+    .replika-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 95;
+        width: 280px !important;
+        padding: calc(var(--topbar-height) + 20px) 16px 32px;
+        background: var(--color-bg-3);
+        border-right: 1px solid var(--color-surface-alt);
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        overflow-y: auto;
+        gap: 24px;
+    }
+
+    .replika-sidebar--open {
+        transform: translateX(0);
+    }
+
+    /* Tombol collapse tidak relevan di tablet drawer */
+    .replika-sidebar__collapse-btn {
+        display: none;
+    }
+
+    /* Pastikan collapsed state tidak menyempitkan drawer */
+    .replika-sidebar--collapsed {
+        width: 280px !important;
+        padding: calc(var(--topbar-height) + 20px) 16px 32px;
+        gap: 24px;
+    }
+
+    .replika-sidebar--collapsed .replika-sidebar__profile {
+        display: flex;
+    }
+
+    .replika-sidebar--collapsed .replika-sidebar__tile-label {
+        display: block;
+    }
+
+    /* Nav grid kembali 2 kolom */
+    .replika-sidebar--collapsed .replika-sidebar__nav-grid--collapsed {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        flex-direction: unset;
+        border: 1px solid var(--color-surface-alt);
+        gap: 0;
+        background: unset;
+    }
+
+    .replika-sidebar--collapsed .replika-sidebar__nav-grid--collapsed .replika-sidebar__tile {
+        border: 1px solid var(--color-surface-alt);
+        aspect-ratio: 1 / 1;
+        border-radius: 0 !important;
+    }
+
+    /* Overlay aktif di tablet juga */
+    .replika-sidebar-overlay--open {
+        display: block;
+    }
+
+    /* Main content full width karena sidebar tidak di flow */
+    .replika-main {
+        width: 100%;
+        min-height: 60vh;
+    }
+
+    /* KPI: 3 kolom tetap di tablet */
+    .replika-kpi-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    /* Nav link tablet ikut di dalam drawer (sama seperti mobile) */
+    .replika-sidebar__mobile-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border-top: 1px solid var(--color-surface-alt);
+        padding-top: 16px;
+        margin-top: 8px;
+    }
+
+    .replika-sidebar__mobile-nav a {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-accent-3);
+        text-decoration: none;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        transition: background 0.15s, color 0.15s;
+    }
+
+    .replika-sidebar__mobile-nav a:hover {
+        background: var(--color-surface);
+        color: var(--color-accent-5);
+    }
+
+    .replika-dashboard-content {
+        padding: 20px 24px;
+        gap: 20px;
+    }
+
+    .replika-page-header {
+        padding: 20px 24px 0;
+    }
 }
