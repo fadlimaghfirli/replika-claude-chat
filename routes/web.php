@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DataMasterController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -67,7 +68,16 @@ Route::middleware(['auth', 'verified', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        // placeholder — akan diisi fitur admin
+        // Data Master — Jenis Publikasi (Prodi tidak dikelola, sistem khusus Prodi Pendidikan Informatika)
+        Route::get('/data-master', [DataMasterController::class, 'index'])
+            ->name('data-master.index');
+
+        Route::post('/data-master/jenis', [DataMasterController::class, 'storeJenis'])
+            ->name('data-master.jenis.store');
+        Route::patch('/data-master/jenis/{jenis}', [DataMasterController::class, 'updateJenis'])
+            ->name('data-master.jenis.update');
+        Route::delete('/data-master/jenis/{jenis}', [DataMasterController::class, 'destroyJenis'])
+            ->name('data-master.jenis.destroy');
     });
 
 /*

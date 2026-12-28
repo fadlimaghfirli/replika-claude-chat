@@ -12,10 +12,6 @@
     @viteReactRefresh
     @vite(['resources/js/app.jsx', 'resources/css/app.css'])
     @inertiaHead
-
-    @viteReactRefresh
-    @vite(['resources/js/app.jsx', 'resources/css/app.css'])
-    @inertiaHead
 </head>
 
 <body class="font-nunito antialiased">
