@@ -11,18 +11,50 @@ import {
     PanelLeftOpen,
 } from "lucide-react";
 
-const NAV_ITEMS = [
-    { key: "dashboard", label: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
-    { key: "artikel",   label: "Artikel",   icon: FileText,         href: "/admin/artikel" },
-    { key: "buku",      label: "Buku",       icon: BookOpen,         href: "/admin/buku" },
-    { key: "hki",       label: "HKI",        icon: Award,            href: "/admin/hki" },
-    { key: "pengguna",  label: "Pengguna",   icon: Users,            href: "/admin/pengguna" },
-    { key: "data-master", label: "Data Master", icon: Settings,      href: "/admin/data-master" },
-];
+/* Menu per role — grid 2 kolom tetap dari spesifikasi desain */
+const NAV_BY_ROLE = {
+    admin: [
+        { key: "dashboard",    label: "Dashboard",   icon: LayoutDashboard, href: "/dashboard" },
+        { key: "artikel",      label: "Artikel",     icon: FileText,         href: "/admin/artikel" },
+        { key: "buku",         label: "Buku",        icon: BookOpen,         href: "/admin/buku" },
+        { key: "hki",          label: "HKI",        icon: Award,            href: "/admin/hki" },
+        { key: "pengguna",     label: "Pengguna",    icon: Users,           href: "/admin/pengguna" },
+        { key: "data-master",  label: "Data Master", icon: Settings,        href: "/admin/data-master" },
+    ],
+    dosen: [
+        { key: "dashboard",    label: "Dashboard",   icon: LayoutDashboard, href: "/dosen/dashboard" },
+        { key: "artikel",      label: "Artikel",     icon: FileText,         href: "/dosen/artikel" },
+        { key: "buku",         label: "Buku",        icon: BookOpen,         href: "/dosen/buku" },
+        { key: "hki",          label: "HKI",         icon: Award,            href: "/dosen/hki" },
+        { key: "klaim",        label: "Klaim",       icon: Users,           href: "/dosen/klaim" },
+        { key: "profil",       label: "Profil",      icon: Settings,        href: "/profile" },
+    ],
+    mahasiswa: [
+        { key: "dashboard",    label: "Dashboard",   icon: LayoutDashboard, href: "/mahasiswa/dashboard" },
+        { key: "artikel",      label: "Artikel",     icon: FileText,         href: "/mahasiswa/artikel" },
+        { key: "buku",         label: "Buku",        icon: BookOpen,         href: "/mahasiswa/buku" },
+        { key: "hki",          label: "HKI",        icon: Award,            href: "/mahasiswa/hki" },
+        { key: "klaim",        label: "Klaim",       icon: Users,           href: "/mahasiswa/klaim" },
+        { key: "profil",       label: "Profil",      icon: Settings,        href: "/profile" },
+    ],
+};
+
+const ROLE_GREETING = {
+    admin: "Admin",
+    dosen: "Dosen",
+    mahasiswa: "Mahasiswa",
+};
 
 export default function Sidebar({ drawerOpen = false }) {
-    const { url } = usePage();
+    const page = usePage();
+    const url = page.url;
+    const { auth } = page.props;
     const [collapsed, setCollapsed] = useState(false);
+
+    const user = auth?.user;
+    const role = user?.role ?? "mahasiswa";
+    const navItems = NAV_BY_ROLE[role] ?? NAV_BY_ROLE.mahasiswa;
+    const greeting = ROLE_GREETING[role] ?? "Pengguna";
 
     const isActive = (href) =>
         url === href || (href !== "/dashboard" && url.startsWith(href));
@@ -68,15 +100,17 @@ export default function Sidebar({ drawerOpen = false }) {
                     </div>
                 </div>
                 <div className="replika-sidebar__user-info">
-                    <span className="replika-sidebar__user-name">Hello, Admin</span>
-                    <span className="replika-sidebar__user-email">admin@replika.ac.id</span>
+                    <span className="replika-sidebar__user-name">
+                        Hello, {user?.name ?? greeting}
+                    </span>
+                    <span className="replika-sidebar__user-email">{user?.email ?? "—"}</span>
                 </div>
             </div>
 
             {/* Nav grid 2 kolom / 1 kolom (collapsed) */}
             <nav className="replika-sidebar__nav-grid-wrap">
                 <div className={`replika-sidebar__nav-grid${collapsed ? " replika-sidebar__nav-grid--collapsed" : ""}`}>
-                    {NAV_ITEMS.map(({ key, label, icon: Icon, href }) => {
+                    {navItems.map(({ key, label, icon: Icon, href }) => {
                         const active = isActive(href);
                         return (
                             <Link

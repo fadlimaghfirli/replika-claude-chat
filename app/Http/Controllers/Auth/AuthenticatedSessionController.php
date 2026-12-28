@@ -33,7 +33,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended($this->dashboardRouteForRole($request->user()->role));
     }
 
     /**
@@ -48,5 +48,17 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/');
+    }
+
+    /**
+     * Return the appropriate dashboard URL for the given role.
+     */
+    private function dashboardRouteForRole(string $role): string
+    {
+        return match ($role) {
+            'dosen'     => '/dosen/dashboard',
+            'mahasiswa' => '/mahasiswa/dashboard',
+            default     => '/dashboard',
+        };
     }
 }
