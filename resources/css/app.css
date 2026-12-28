@@ -1,1 +1,709 @@
 @import "tailwindcss";
+
+/* =============================================
+   REPLIKA — Design Tokens (dari DESIGN.md)
+   ============================================= */
+:root {
+    /* Colors */
+    --color-accent: #94a3b8;
+    --color-accent-alt: #adb8cc;
+    --color-accent-3: #6b7a99;
+    --color-accent-4: #4d5e80;
+    --color-accent-5: #3361ff;
+    --color-accent-6: #62748e;
+    --color-accent-7: #009966;
+    --color-accent-8: #f54900;
+    --color-accent-9: #155dfc;
+    --color-accent-10: #d0fae5;
+    --color-accent-11: #00bc7d;
+    --color-accent-12: #2b7fff;
+    --color-accent-13: #3b82f6;
+    --color-bg: #ffffff;
+    --color-bg-alt: #fafbfc;
+    --color-bg-3: #f1f5f9;
+    --color-surface: #eaecf0;
+    --color-surface-alt: #e2e8f0;
+    --color-surface-3: #ffedd4;
+    --color-surface-4: #dbeafe;
+    --color-text: #000000;
+
+    /* Shadows */
+    --shadow-1: 0px 3px 10px 2px rgba(0, 0, 0, 0.03);
+    --shadow-2: 0px 4px 14px 0px rgba(0, 0, 0, 0.08);
+    --shadow-3: 0px 8px 30px 2px rgba(0, 0, 0, 0.03);
+
+    /* Radius */
+    --radius-xs: 5px;
+    --radius-sm: 10px;
+    --radius-md: 12px;
+    --radius-lg: 14px;
+    --radius-xl: 15px;
+    --radius-2xl: 20px;
+    --radius-pill: 999px;
+
+    /* Topbar */
+    --topbar-height: 64px;
+
+    /* Sidebar */
+    --sidebar-width: 280px;
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Nunito", sans-serif;
+    background: var(--color-bg-3);
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+/* =============================================
+   APP SHELL
+   ============================================= */
+.replika-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.replika-body {
+    display: flex;
+    flex: 1;
+    padding: 20px;
+    gap: 20px;
+    padding-top: calc(var(--topbar-height) + 20px);
+    min-height: 100vh;
+}
+
+.replika-main {
+    flex: 1;
+    min-width: 0;
+    background: var(--color-bg);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-1);
+    overflow: hidden;
+    align-self: flex-start;
+}
+
+/* =============================================
+   TOPBAR
+   ============================================= */
+.replika-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--topbar-height);
+    background: var(--color-bg-3);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 40px;
+}
+
+.replika-topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.replika-topbar__brand-name {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--color-accent-4);
+    letter-spacing: 0.5px;
+}
+
+.replika-topbar__nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-left: 60px;
+    flex-shrink: 0;
+}
+
+.replika-topbar__nav-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-accent-3);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.replika-topbar__nav-link:hover {
+    color: var(--color-accent-5);
+}
+
+.replika-topbar__search {
+    flex: 1;
+    max-width: 430px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--color-bg);
+    border-radius: var(--radius-pill);
+    padding: 9px 20px;
+    border: 1px solid var(--color-surface);
+    cursor: pointer;
+    /* reset button styles */
+    font-family: "Nunito", sans-serif;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.replika-topbar__search:hover {
+    border-color: var(--color-accent-alt);
+    box-shadow: var(--shadow-1);
+}
+
+.replika-topbar__search-placeholder {
+    flex: 1;
+    text-align: left;
+    font-size: 14px;
+    color: var(--color-accent);
+}
+
+.replika-topbar__search-shortcut {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: var(--color-surface);
+    border-radius: var(--radius-xs);
+    padding: 3px 7px;
+    white-space: nowrap;
+}
+
+/* =============================================
+   SEARCH MODAL
+   ============================================= */
+.replika-search-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 120px;
+    backdrop-filter: blur(2px);
+}
+
+.replika-search-modal {
+    width: 100%;
+    max-width: 560px;
+    background: var(--color-bg);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+    animation: searchSlideIn 0.15s ease;
+}
+
+@keyframes searchSlideIn {
+    from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.replika-search-modal__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--color-surface);
+}
+
+.replika-search-modal__input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: "Nunito", sans-serif;
+    font-size: 15px;
+    color: var(--color-accent-4);
+}
+
+.replika-search-modal__input::placeholder {
+    color: var(--color-accent);
+}
+
+.replika-search-modal__esc {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: var(--color-surface);
+    border: none;
+    border-radius: var(--radius-xs);
+    padding: 4px 8px;
+    cursor: pointer;
+    font-family: "Nunito", sans-serif;
+}
+
+.replika-search-modal__hint {
+    padding: 14px 24px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+
+.replika-topbar__meta {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-left: 40px;
+    flex-shrink: 0;
+}
+
+.replika-topbar__datetime {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.replika-topbar__date {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-accent-4);
+    white-space: nowrap;
+}
+
+.replika-topbar__time {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--color-accent-4);
+}
+
+.replika-topbar__notif {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-surface);
+    background: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.replika-topbar__notif:hover {
+    background: var(--color-surface);
+}
+
+.replika-topbar__notif-dot {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent-5);
+    border: 2px solid var(--color-bg);
+}
+
+/* =============================================
+   SIDEBAR
+   ============================================= */
+.replika-sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 16px 16px 32px;
+    /* no background, no shadow — menyatu dengan body bg */
+    align-self: flex-start;
+    position: sticky;
+    top: calc(var(--topbar-height) + 20px);
+    transition: width 0.25s ease;
+}
+
+.replika-sidebar--collapsed {
+    width: 80px;
+    gap: 16px;
+    padding: 16px 8px 32px;
+}
+
+/* Tombol collapse — align center saat collapsed */
+.replika-sidebar--collapsed .replika-sidebar__collapse-btn {
+    justify-content: center;
+}
+
+/* Tombol collapse */
+.replika-sidebar__collapse-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 4px;
+    margin-bottom: -8px;
+}
+
+.replika-sidebar__collapse-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--color-accent);
+    transition: background 0.15s, color 0.15s;
+}
+
+.replika-sidebar__collapse-icon:hover {
+    background: var(--color-surface);
+    color: var(--color-accent-4);
+}
+
+/* Collapsed — sembunyikan profil dan label tile */
+.replika-sidebar--collapsed .replika-sidebar__profile {
+    display: none;
+}
+
+.replika-sidebar--collapsed .replika-sidebar__tile-label {
+    display: none;
+}
+
+/* Profile card */
+.replika-sidebar__profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.replika-sidebar__avatar-wrap {
+    width: 90px;
+    height: 90px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    background: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.replika-sidebar__avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.replika-sidebar__avatar-fallback {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface);
+}
+
+.replika-sidebar__user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.replika-sidebar__user-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-accent-4);
+}
+
+.replika-sidebar__user-email {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+/* Nav grid */
+.replika-sidebar__nav-grid-wrap {
+    flex: 1;
+}
+
+.replika-sidebar__nav-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--color-surface-alt);
+    overflow: visible;
+    position: relative;
+}
+
+/* Rounded corners pada tile pojok agar container terlihat rounded */
+.replika-sidebar__nav-grid:not(.replika-sidebar__nav-grid--collapsed) .replika-sidebar__tile:nth-child(1)        { border-top-left-radius: var(--radius-2xl); }
+.replika-sidebar__nav-grid:not(.replika-sidebar__nav-grid--collapsed) .replika-sidebar__tile:nth-child(2)        { border-top-right-radius: var(--radius-2xl); }
+.replika-sidebar__nav-grid:not(.replika-sidebar__nav-grid--collapsed) .replika-sidebar__tile:nth-last-child(1)   { border-bottom-right-radius: var(--radius-2xl); }
+.replika-sidebar__nav-grid:not(.replika-sidebar__nav-grid--collapsed) .replika-sidebar__tile:nth-last-child(2)   { border-bottom-left-radius: var(--radius-2xl); }
+
+/* ---- COLLAPSED MODE: flex column, setiap tile berdiri sendiri ---- */
+.replika-sidebar__nav-grid--collapsed {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    gap: 6px;
+    background: transparent;
+}
+
+.replika-sidebar__nav-grid--collapsed .replika-sidebar__tile {
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--color-surface-alt);
+    margin: 0;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+}
+
+/* Tile */
+.replika-sidebar__tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    aspect-ratio: 1 / 1; /* kotak sempurna */
+    background: var(--color-bg-3);
+    text-decoration: none;
+    transition:
+        background 0.15s,
+        box-shadow 0.2s,
+        transform 0.2s;
+    position: relative;
+    z-index: 0;
+    border: 1px solid var(--color-surface-alt);
+    margin: -1px 0 0 -1px;
+}
+
+.replika-sidebar__tile:hover {
+    background: var(--color-bg);
+    z-index: 1;
+}
+
+/* Active tile — pop-out effect */
+.replika-sidebar__tile--active {
+    background: var(--color-bg) !important;
+    box-shadow: var(--shadow-2);
+    transform: scale(1.07);
+    border-radius: var(--radius-md);
+    z-index: 2;
+    border-color: transparent;
+}
+
+/* Icon */
+.replika-sidebar__tile-icon {
+    color: var(--color-accent);
+    transition: color 0.15s;
+}
+
+.replika-sidebar__tile--active .replika-sidebar__tile-icon {
+    color: var(--color-accent-5);
+}
+
+/* Label */
+.replika-sidebar__tile-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: transparent;
+    border-radius: var(--radius-pill);
+    padding: 3px 10px;
+    transition:
+        background 0.15s,
+        color 0.15s;
+    text-align: center;
+}
+
+.replika-sidebar__tile--active .replika-sidebar__tile-label {
+    background: var(--color-surface-4);
+    color: var(--color-accent-9);
+}
+
+/* Tooltip untuk collapsed mode */
+.replika-sidebar__tile-tooltip {
+    display: none;
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--color-accent-4);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: var(--shadow-2);
+}
+
+.replika-sidebar__tile-tooltip::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-right-color: var(--color-accent-4);
+}
+
+.replika-sidebar--collapsed .replika-sidebar__tile:hover .replika-sidebar__tile-tooltip {
+    display: block;
+}
+
+/* =============================================
+   DASHBOARD — Page header
+   ============================================= */
+.replika-page-header {
+    padding: 20px 32px 0;
+}
+
+.replika-page-title-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-bg-3);
+    border-radius: var(--radius-pill);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-accent-4);
+}
+
+/* =============================================
+   DASHBOARD — Content
+   ============================================= */
+.replika-dashboard-content {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* KPI Row */
+.replika-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.replika-kpi-card {
+    background: var(--color-bg-alt);
+    border: none;
+    border-radius: var(--radius-2xl);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: none;
+}
+
+.replika-kpi-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.replika-kpi-card__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-accent-3);
+}
+
+.replika-kpi-card__trend-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.replika-kpi-card__value {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--color-accent-4);
+    line-height: 1;
+}
+
+.replika-kpi-card__sublabel {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+/* Chart card */
+.replika-chart-card {
+    background: var(--color-bg-alt);
+    border: none;
+    border-radius: var(--radius-2xl);
+    padding: 32px;
+    box-shadow: none;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.replika-chart-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.replika-chart-card__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-accent-4);
+    margin: 0;
+}
+
+.replika-chart-card__subtitle {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-accent);
+    margin: 4px 0 0;
+}
+
+.replika-chart-card__filter {
+    font-family: "Nunito", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-accent-4);
+    background: var(--color-bg-3);
+    border: 1px solid var(--color-surface);
+    border-radius: var(--radius-pill);
+    padding: 6px 16px;
+    outline: none;
+    cursor: pointer;
+}
+
+.replika-chart-card__body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.replika-chart-placeholder {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-accent);
+}
